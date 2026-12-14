@@ -5,6 +5,17 @@ description = "Client Python per il protocollo AS511 (porta di programmazione Si
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "LGPL-2.1-or-later" }
+keywords = ["AS511", "Siemens", "S5", "S5-100U", "PLC", "serial", "pyserial", "SIMATIC"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: GNU Lesser General Public License v2 or later (LGPLv2+)",
+  "Topic :: System :: Hardware",
+  "Topic :: Communications",
+  "Intended Audience :: Developers",
+]
+
+[project.urls]
+Homepage = "https://github.com/lobascioemanuele-droid/as511"
 dependencies = ["pyserial"]
 
 [tool.setuptools]

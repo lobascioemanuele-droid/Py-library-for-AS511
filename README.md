@@ -22,7 +22,32 @@ except Errore as e:
 finally:
     p.close()
 ```
-Installazione da sorgente: `pip install .` · prove: `pip install pytest && pytest`.
+Collegamento: 9600 baud, 8 bit, parità pari, 1 bit di stop, DTR acceso e RTS spento (valori già impostati nel costruttore); l'adattatore Siemens 6ES5 734-1BD20 prende l'alimentazione dalle linee.
+
+## Funzioni
+| Metodo | Funzione AS511 | Cosa fa |
+|---|---|---|
+| `sysinfo()` | 0x18 | dimensioni delle aree del PLC (ingressi, uscite, merker, timer, contatori) |
+| `indirizzo_db(n)` | 0x1A | indirizzo e lunghezza in byte del blocco dati `n` |
+| `leggi_byte(inizio, quanti)` | 0x04 | legge la memoria |
+| `leggi_db(n, offset, quanti)` | 0x1A + 0x04 | legge dentro un blocco dati |
+| `scrivi_byte(inizio, dati)` | 0x03 | **scrive** la memoria (vedi avviso) |
+
+Per provare senza macchina:
+```python
+from as511 import AS511
+from as511.simulatore import PlcSimulato
+
+plc = PlcSimulato(); plc.db[1] = (0x2000, 20)
+p = AS511(f"socket://127.0.0.1:{plc.porta}")
+print(p.sysinfo())
+```
+
+## Installazione
+```
+pip install git+https://github.com/lobascioemanuele-droid/as511
+```
+Da sorgente: `pip install .` · prove: `pip install pytest && pytest`. Serve Python 3.9 o più recente e `pyserial` (si installa da solo).
 
 ## Contribuire
 Le **pull request sono benvenute**, anche per la parte di scrittura. Le approvo io, una per una: ogni modifica al protocollo va accompagnata da una prova (sul simulatore o con la cattura dei byte reali) e non deve togliere i controlli sui byte ricevuti. Se hai provato la libreria su un altro modello di PLC S5, dimmelo aprendo una issue con i byte scambiati.
