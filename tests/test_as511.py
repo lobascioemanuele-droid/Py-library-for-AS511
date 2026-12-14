@@ -45,3 +45,24 @@ def test_nomi_inglesi(plc):
     assert p.read_db(4, 0, 4) == p.read_bytes(0x2000, 4)
     p.write_bytes(0x2010, b"\x05")
     assert p.read_bytes(0x2010, 1) == b"\x05"
+
+
+@pytest.mark.parametrize("chiamata", [
+    lambda p: p.leggi_byte(-1, 2), lambda p: p.leggi_byte(0x10000, 1), lambda p: p.leggi_byte(0xFFFF, 2),
+    lambda p: p.leggi_byte(0, 0), lambda p: p.scrivi_byte(0xFFFF, b"ab"), lambda p: p.scrivi_byte(0, b""),
+    lambda p: p.indirizzo_db(256)])
+def test_argomenti_fuori_range(plc, chiamata):
+    s, p = plc
+    with pytest.raises(ValueError):
+        chiamata(p)
+    assert s.scritture == []
+
+
+def test_risposta_troppo_lunga(monkeypatch):
+    import as511
+    monkeypatch.setattr(as511, "MAX_DATI", 50)
+    s = PlcSimulato(); s.db[4] = (0x2000, 20)
+    p = AS511(f"socket://127.0.0.1:{s.porta}")
+    with pytest.raises(Errore):
+        p.leggi_byte(0x2000, 100)
+    p.close(); s.chiudi()

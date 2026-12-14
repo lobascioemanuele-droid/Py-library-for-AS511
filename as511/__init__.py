@@ -13,6 +13,12 @@ import serial
 DLE, STX, ETX, EOT, ACK = 0x10, 0x02, 0x03, 0x04, 0x06
 FN_SYSINFO, FN_BLOCK_ADDR, FN_READ = 0x18, 0x1A, 0x04
 AREA_DB = 1
+MAX_DATI = 0x10000 + 16   # massimo di byte accettati in un blocco di risposta (la memoria S5 e' di 64 KB)
+
+
+def _indirizzo(x, nome):
+    if not isinstance(x, int) or not 0 <= x <= 0xFFFF:
+        raise ValueError(f"{nome} deve essere un intero tra 0 e 65535, ricevuto {x!r}")
 
 
 class Errore(Exception):
@@ -62,6 +68,8 @@ class AS511:
             c = self.ser.read(1)
             if not c:
                 raise Errore("timeout leggendo i dati")
+            if len(out) > MAX_DATI:
+                raise Errore(f"risposta troppo lunga (oltre {MAX_DATI} byte): interrotta")
             x = c[0]
             if esc:
                 esc = False
@@ -103,20 +111,31 @@ class AS511:
         return dict(PAE=w(5), PAA=w(7), merker=w(9), timer=w(11), contatori=w(13), sistema=w(15))
 
     def indirizzo_db(self, n: int) -> tuple[int, int]:
+        if not isinstance(n, int) or not 0 <= n <= 255:
+            raise ValueError(f"numero del blocco tra 0 e 255, ricevuto {n!r}")
         d = self.transazione(FN_BLOCK_ADDR, bytes([AREA_DB, n]))
         if len(d) < 13 or d[0] != 0 or d[3] != 0x70 or d[4] != 0x70 or d[5] != 0x40 + AREA_DB or d[6] != n:
             raise Errore(f"firma indirizzo DB{n} non valida: {d.hex(' ')}")
         return d[1] << 8 | d[2], ((d[11] << 8 | d[12]) - 5) * 2  # indirizzo, lunghezza in byte
 
     def leggi_byte(self, inizio: int, quanti: int) -> bytes:
+        _indirizzo(inizio, "inizio")
+        if not isinstance(quanti, int) or quanti < 1:
+            raise ValueError(f"quanti deve essere un intero >= 1, ricevuto {quanti!r}")
         fine = inizio + quanti - 1
+        _indirizzo(fine, "inizio + quanti - 1")
         d = self.transazione(FN_READ, bytes([inizio >> 8, inizio & 255, fine >> 8, fine & 255]))
         if len(d) < quanti + 5 or d[:5] != bytes(5):
             raise Errore(f"risposta lettura non valida ({len(d)} byte)")
         return d[5:5 + quanti]
 
     def scrivi_byte(self, inizio: int, dati: bytes):
-        """Funzione 03. ATTENZIONE: scrive nel PLC; usata solo dietro interruttore e conferma (server.py)."""
+        """Funzione 03. ATTENZIONE: scrive nella memoria del PLC (solo con la macchina ferma). Controlla che indirizzi e lunghezza stiano nei 64 KB."""
+        _indirizzo(inizio, "inizio")
+        dati = bytes(dati)
+        if not dati:
+            raise ValueError("dati vuoti: niente da scrivere")
+        _indirizzo(inizio + len(dati) - 1, "inizio + lunghezza - 1")
         self.transazione(3, bytes([inizio >> 8, inizio & 255]) + dati)
 
     def leggi_db(self, n: int, offset: int, quanti: int) -> bytes:

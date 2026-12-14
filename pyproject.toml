@@ -1,7 +1,7 @@
 [project]
 name = "AS511-EL"
-version = "0.1.0"
-description = "Py library for AS511: client Python per la porta di programmazione Siemens S5 (S5-100U)"
+version = "0.1.1"
+description = "Py library for AS511: Python client for the Siemens S5 (S5-100U) programming-port protocol"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "LGPL-2.1-or-later" }
