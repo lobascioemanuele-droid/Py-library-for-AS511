@@ -1,0 +1,11 @@
+as511 — client Python per il protocollo AS511
+Copyright (C) 2026 Emanuele Lobascio — GNU LGPL 2.1 o successiva (vedi LICENSE).
+
+La sequenza di scambio AS511 implementata qui è ricavata da libnodave
+(https://github.com/netdata-be/libnodave): Copyright (C) Thomas Hergenhahn 2002..2005; parti S5 (C) Andrew Rostovtsew 2004;
+GNU Library General Public License v2 o successiva. Il codice Python è scritto di nuovo, ma segue la stessa sequenza
+(vedi la funzione di scambio AS511 di nodave.c), per questo la libreria è distribuita con la stessa famiglia di licenza.
+Il comportamento è stato inoltre verificato su un S5-100U e su un programma DOS originale.
+
+Siemens, SIMATIC, S5 e AS511 sono marchi dei rispettivi titolari; questo progetto non è affiliato a Siemens
+e usa i nomi solo per indicare con quali apparecchi funziona.

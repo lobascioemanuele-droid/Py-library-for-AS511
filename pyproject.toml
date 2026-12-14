@@ -1,0 +1,11 @@
+[project]
+name = "as511"
+version = "0.1.0"
+description = "Client Python per il protocollo AS511 (porta di programmazione Siemens S5)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "LGPL-2.1-or-later" }
+dependencies = ["pyserial"]
+
+[tool.setuptools]
+packages = ["as511"]
