@@ -47,6 +47,8 @@ print(p.sysinfo())
 
 ## Installazione
 ```
+pip install AS511-EL
+# oppure dall'ultima versione su GitHub:
 pip install git+https://github.com/lobascioemanuele-droid/Py-library-for-AS511
 ```
 Da sorgente: `pip install .` · prove: `pip install pytest && pytest`. Serve Python 3.9 o più recente e `pyserial` (si installa da solo).
