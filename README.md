@@ -46,9 +46,10 @@ print(p.sysinfo())
 ```
 
 ## Installazione
+La libreria è pubblicata su **PyPI** (il catalogo ufficiale dei pacchetti Python): [pypi.org/project/AS511-EL](https://pypi.org/project/AS511-EL/). Il nome su PyPI è `AS511-EL`, ma nel codice si importa come `as511`. Per installarla basta `pip`, che scarica anche `pyserial`:
 ```
 pip install AS511-EL
-# oppure dall'ultima versione su GitHub:
+# oppure l'ultima versione di sviluppo da GitHub (può essere più recente di quella su PyPI):
 pip install git+https://github.com/lobascioemanuele-droid/Py-library-for-AS511
 ```
 Da sorgente: `pip install .` · prove: `pip install pytest && pytest`. Serve Python 3.9 o più recente e `pyserial` (si installa da solo).
@@ -61,4 +62,4 @@ GNU LGPL 2.1 o successiva (file `LICENSE`). La sequenza del protocollo deriva da
 
 ---
 ### English summary
-**Py library for AS511** — Python client for the Siemens S5 **AS511** programming-port protocol (tested on an S5-100U): read/write PLC memory, block addresses, system info; includes a simulated PLC and a byte-level protocol document. Independent project, not affiliated with Siemens. Writing to a PLC can be dangerous: provided "as is", without warranty. Pull requests welcome, reviewed one by one by the maintainer. LGPL-2.1-or-later; protocol sequence derived from libnodave (see `NOTICE`). Import it as `as511`; every method has an English name: `read_bytes`, `write_bytes`, `read_db`, `db_address`, exception `Error`.
+**Py library for AS511** — Python client for the Siemens S5 **AS511** programming-port protocol (tested on an S5-100U): read/write PLC memory, block addresses, system info; includes a simulated PLC and a byte-level protocol document. Independent project, not affiliated with Siemens. Writing to a PLC can be dangerous: provided "as is", without warranty. Pull requests welcome, reviewed one by one by the maintainer. LGPL-2.1-or-later; protocol sequence derived from libnodave (see `NOTICE`). Install it with `pip install AS511-EL` ([PyPI](https://pypi.org/project/AS511-EL/)) and import it as `as511`; every method has an English name: `read_bytes`, `write_bytes`, `read_db`, `db_address`, exception `Error`.
