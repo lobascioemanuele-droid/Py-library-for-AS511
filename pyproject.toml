@@ -1,5 +1,5 @@
 [project]
-name = "as511"
+name = "py-library-for-as511"
 version = "0.1.0"
 description = "Client Python per il protocollo AS511 (porta di programmazione Siemens S5)"
 readme = "README.md"
@@ -15,7 +15,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/lobascioemanuele-droid/as511"
+Homepage = "https://github.com/lobascioemanuele-droid/Py-library-for-AS511"
 dependencies = ["pyserial"]
 
 [tool.setuptools]

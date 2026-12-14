@@ -1,4 +1,4 @@
-# as511 — libreria Python per la porta di programmazione Siemens S5
+# Py library for AS511 — libreria Python per la porta di programmazione Siemens S5
 
 Client del protocollo **AS511** (porta di programmazione dei PLC Siemens SIMATIC S5, provato su **S5-100U**) in Python con `pyserial`:
 legge e scrive la memoria del PLC, ricava l'indirizzo di un blocco dati, legge le dimensioni delle aree.
@@ -11,7 +11,7 @@ La funzione di scrittura (`scrivi_byte`, 0x03) modifica la memoria del PLC. Su u
 
 ## Uso
 ```python
-from as511 import AS511, Errore
+from as511 import AS511, Errore      # also: from as511 import Error
 
 p = AS511("COM1")                   # 9600 baud, 8E1; "socket://127.0.0.1:5000" per il simulatore
 try:
@@ -22,16 +22,18 @@ except Errore as e:
 finally:
     p.close()
 ```
+Il pacchetto si importa come `as511`. Metodi ed eccezione hanno anche nomi inglesi (`Error`, `read_bytes`, `write_bytes`, `read_db`, `db_address`).
+
 Collegamento: 9600 baud, 8 bit, parità pari, 1 bit di stop, DTR acceso e RTS spento (valori già impostati nel costruttore); l'adattatore Siemens 6ES5 734-1BD20 prende l'alimentazione dalle linee.
 
 ## Funzioni
-| Metodo | Funzione AS511 | Cosa fa |
+| Metodo (English alias) | Funzione AS511 | Cosa fa |
 |---|---|---|
 | `sysinfo()` | 0x18 | dimensioni delle aree del PLC (ingressi, uscite, merker, timer, contatori) |
-| `indirizzo_db(n)` | 0x1A | indirizzo e lunghezza in byte del blocco dati `n` |
-| `leggi_byte(inizio, quanti)` | 0x04 | legge la memoria |
-| `leggi_db(n, offset, quanti)` | 0x1A + 0x04 | legge dentro un blocco dati |
-| `scrivi_byte(inizio, dati)` | 0x03 | **scrive** la memoria (vedi avviso) |
+| `indirizzo_db(n)` (`db_address`) | 0x1A | indirizzo e lunghezza in byte del blocco dati `n` |
+| `leggi_byte(inizio, quanti)` (`read_bytes`) | 0x04 | legge la memoria |
+| `leggi_db(n, offset, quanti)` (`read_db`) | 0x1A + 0x04 | legge dentro un blocco dati |
+| `scrivi_byte(inizio, dati)` (`write_bytes`) | 0x03 | **scrive** la memoria (vedi avviso) |
 
 Per provare senza macchina:
 ```python
@@ -45,7 +47,7 @@ print(p.sysinfo())
 
 ## Installazione
 ```
-pip install git+https://github.com/lobascioemanuele-droid/as511
+pip install git+https://github.com/lobascioemanuele-droid/Py-library-for-AS511
 ```
 Da sorgente: `pip install .` · prove: `pip install pytest && pytest`. Serve Python 3.9 o più recente e `pyserial` (si installa da solo).
 
@@ -57,4 +59,4 @@ GNU LGPL 2.1 o successiva (file `LICENSE`). La sequenza del protocollo deriva da
 
 ---
 ### English summary
-Python client for the Siemens S5 **AS511** programming-port protocol (tested on an S5-100U): read/write PLC memory, block addresses, system info; includes a simulated PLC and a byte-level protocol document. Independent project, not affiliated with Siemens. Writing to a PLC can be dangerous: provided "as is", without warranty. Pull requests welcome, reviewed one by one by the maintainer. LGPL-2.1-or-later; protocol sequence derived from libnodave (see `NOTICE`).
+**Py library for AS511** — Python client for the Siemens S5 **AS511** programming-port protocol (tested on an S5-100U): read/write PLC memory, block addresses, system info; includes a simulated PLC and a byte-level protocol document. Independent project, not affiliated with Siemens. Writing to a PLC can be dangerous: provided "as is", without warranty. Pull requests welcome, reviewed one by one by the maintainer. LGPL-2.1-or-later; protocol sequence derived from libnodave (see `NOTICE`). Import it as `as511`; every method has an English name: `read_bytes`, `write_bytes`, `read_db`, `db_address`, exception `Error`.

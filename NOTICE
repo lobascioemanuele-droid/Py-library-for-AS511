@@ -1,4 +1,4 @@
-as511 — client Python per il protocollo AS511
+Py library for AS511 — client Python per il protocollo AS511
 Copyright (C) 2026 Emanuele Lobascio — GNU LGPL 2.1 o successiva (vedi LICENSE).
 
 La sequenza di scambio AS511 implementata qui è ricavata da libnodave

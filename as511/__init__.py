@@ -122,3 +122,13 @@ class AS511:
     def leggi_db(self, n: int, offset: int, quanti: int) -> bytes:
         ind, _ = self.indirizzo_db(n)
         return self.leggi_byte(ind + offset, quanti)
+
+    # Nomi in inglese (stessi metodi): English names for the same methods
+    db_address = indirizzo_db
+    read_bytes = leggi_byte
+    read_db = leggi_db
+    write_bytes = scrivi_byte
+    transaction = transazione
+
+
+Error = Errore  # English name of the exception

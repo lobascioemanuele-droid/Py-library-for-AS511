@@ -35,3 +35,13 @@ def test_errore_con_byte_grezzi(plc):
     s, p = plc
     with pytest.raises(Exception):
         p.indirizzo_db(9)                               # DB inesistente: il simulatore chiude
+
+
+def test_nomi_inglesi(plc):
+    import as511
+    s, p = plc
+    assert as511.Error is as511.Errore
+    assert p.db_address(4) == (0x2000, 20)
+    assert p.read_db(4, 0, 4) == p.read_bytes(0x2000, 4)
+    p.write_bytes(0x2010, b"\x05")
+    assert p.read_bytes(0x2010, 1) == b"\x05"
